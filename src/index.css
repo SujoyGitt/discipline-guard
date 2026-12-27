@@ -1,0 +1,278 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* Dark theme — default */
+
+:root {
+  color-scheme: dark;
+
+  --bg-app: #0b0e14;
+  --bg-sidebar: #10141c;
+  --bg-surface: #161b24;
+  --bg-elevated: #1d2430;
+
+  --text-primary: #f5f7fa;
+  --text-secondary: #a3a8b5;
+
+  --primary: #b9f66a;
+  --primary-hover: #a6e553;
+  --primary-foreground: #0b0e14;
+
+  --focus: #9b91ff;
+  --success: #58d6c5;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --border: #2a3240;
+
+  --sidebar-width: 240px;
+  --header-height: 72px;
+  --page-padding: 32px;
+  --card-padding: 24px;
+  --layout-gap: 20px;
+
+  --radius-card: 16px;
+  --radius-md: 10px;
+
+  --shadow-card: 0 4px 24px rgb(0 0 0 / 20%);
+  --shadow-glow: 0 0 24px rgb(185 246 106 / 15%);
+
+  --duration-fast: 150ms;
+}
+
+/* Light theme */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-app: #f5f6f2;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e9ede6;
+
+  --text-primary: #161c19;
+  --text-secondary: #626a64;
+
+  --primary: #426d21;
+  --primary-hover: #355919;
+  --primary-foreground: #ffffff;
+
+  --focus: #6954ce;
+  --success: #147e70;
+  --warning: #956000;
+  --danger: #be3455;
+  --border: #d9dfd5;
+
+  --shadow-card: 0 4px 20px rgb(0 0 0 / 4%);
+  --shadow-glow: 0 0 24px rgb(66 109 33 / 12%);
+}
+
+/* Tailwind tokens */
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-sidebar: var(--bg-sidebar);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+
+  --color-heading: var(--text-primary);
+  --color-muted: var(--text-secondary);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--primary-foreground);
+
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-border: var(--border);
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-timer: monospace;
+
+  --radius-panel: var(--radius-card);
+  --radius-control: var(--radius-md);
+
+  --shadow-panel: var(--shadow-card);
+  --shadow-brand: var(--shadow-glow);
+}
+
+@custom-variant dark (
+  &:where([data-theme="dark"], [data-theme="dark"] *)
+);
+
+/* Global base */
+
+@layer base {
+  body {
+    @apply bg-app text-heading font-sans antialiased;
+
+    margin: 0;
+    min-height: 100dvh;
+    min-width: 320px;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable components */
+
+@layer components {
+  .dg-header {
+    min-height: var(--header-height);
+  }
+
+  .dg-page {
+    padding: var(--page-padding);
+  }
+
+  .dg-stack {
+    @apply flex flex-col;
+    gap: var(--layout-gap);
+  }
+
+  .dg-grid {
+    @apply grid;
+    gap: var(--layout-gap);
+  }
+
+  .dg-card {
+    @apply bg-surface border border-border
+           rounded-panel shadow-panel;
+
+    padding: var(--card-padding);
+  }
+
+  .dg-page-title {
+    @apply font-display text-[26px]
+           md:text-[32px] font-bold;
+  }
+
+  .dg-section-title {
+    @apply font-display text-lg
+           md:text-xl font-semibold;
+  }
+
+  .dg-card-title {
+    @apply font-display text-base font-semibold;
+  }
+
+  .dg-description {
+    @apply text-sm text-muted leading-relaxed;
+  }
+
+  .dg-label {
+    @apply text-xs font-medium text-muted
+           uppercase tracking-wider;
+  }
+
+  .dg-divider {
+    @apply border-t border-border;
+  }
+
+  .dg-nav-item {
+    @apply flex items-center gap-3
+           min-h-11 px-4 py-3
+           rounded-control text-sm
+           font-medium text-muted
+           hover:bg-elevated hover:text-heading
+           transition-colors;
+  }
+
+  .dg-nav-active {
+    @apply bg-primary/10 text-primary
+           hover:bg-primary/15 hover:text-primary;
+  }
+
+  .dg-btn {
+    @apply inline-flex items-center justify-center
+           gap-2 rounded-control px-4 py-3
+           min-h-12 text-sm font-semibold
+           transition-colors disabled:opacity-50;
+  }
+
+  .dg-btn-primary {
+    @apply bg-primary text-on-primary
+           hover:bg-primary-hover;
+  }
+
+  .dg-btn-secondary {
+    @apply bg-elevated text-heading
+           border border-border hover:bg-surface;
+  }
+
+  .dg-icon-btn {
+    @apply inline-flex items-center justify-center
+           size-11 rounded-control
+           text-muted hover:text-heading
+           hover:bg-elevated transition-colors;
+  }
+
+  .dg-profile-button {
+    @apply grid place-items-center
+           min-w-11 min-h-11 rounded-full;
+  }
+
+  .dg-avatar {
+    @apply grid place-items-center
+           size-9 rounded-full
+           bg-primary text-on-primary
+           text-xs font-bold
+           transition-transform;
+  }
+
+  .dg-profile-button:hover .dg-avatar {
+    @apply scale-105 shadow-brand;
+  }
+
+  .dg-input {
+    @apply w-full min-h-12 px-4 py-3
+           bg-app text-heading
+           border border-border rounded-control
+           placeholder:text-muted;
+  }
+
+  .dg-timer {
+    @apply font-timer font-semibold tabular-nums
+           text-[56px] md:text-[72px]
+           leading-none;
+  }
+
+  .dg-progress-track {
+    @apply h-2 w-full rounded-full
+           bg-elevated overflow-hidden;
+  }
+
+  .dg-progress-fill {
+    @apply h-full rounded-full bg-primary
+           transition-[width] duration-500;
+  }
+}
+
+/* Responsive variables */
+
+@media (max-width: 767px) {
+  :root {
+    --page-padding: 16px;
+    --card-padding: 16px;
+    --layout-gap: 16px;
+    --header-height: 64px;
+  }
+}

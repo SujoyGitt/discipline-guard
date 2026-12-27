@@ -1,0 +1,62 @@
+@layer components {
+
+  .dg-header {
+    min-height: var(--header-height);
+  }
+
+  .dg-profile-button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+  }
+
+  .dg-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+    color: var(--primary-foreground);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+      box-shadow var(--duration-fast),
+      transform var(--duration-fast);
+  }
+
+  .dg-profile-button:hover .dg-avatar {
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.05);
+  }
+
+  .dg-profile-button:active .dg-avatar {
+    transform: scale(0.95);
+  }
+
+  @media (max-width: 767px) {
+    .dg-avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dg-avatar {
+      transition: none;
+    }
+
+    .dg-profile-button:hover .dg-avatar,
+    .dg-profile-button:active .dg-avatar {
+      transform: none;
+    }
+  }
+}
