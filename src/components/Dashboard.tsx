@@ -3,6 +3,7 @@ import { useState } from 'react';
 import StatCard from './StatCard'
 import TaskList from './TaskList'
 import type { Task } from '../types/task.type';
+import CreateTask from './CreateTask';
 
 const Dashboard = () => {
 
@@ -11,12 +12,23 @@ const Dashboard = () => {
     {id:2, title:'Study TypeScript', completed:false},
     {id:3, title:'Build Disipline Guard', completed:false},
   ])   
-  const completedTask = tasks.filter(task=>task.completed).length
+  const completedTask = tasks.filter(task=>task.completed).length;
+
   const dashboardStats  = [{title:'Total Tasks', value:tasks.length}, {title:'Completed Tasks', value:completedTask}, {title:'Focus Hours', value: "4.5h"}, {title:"Discipline Score", value:"75%"}];
 
  
   const handleChecked = (id:number)=>{
     setTasks(prev=>prev.map(newTask=> newTask.id === id? {...newTask,completed:!newTask.completed} : newTask))
+  }
+
+  // add new task
+  const addTask = (task: string) => {
+    setTasks(prev => [...prev, {id:Date.now(),title:task,completed:false}]);
+  };
+
+  // delete task
+  const deleteTask = (id:number)=>{
+    setTasks(prev=>prev.filter(task=>task.id !== id));
   }
 
   return (
@@ -178,6 +190,8 @@ const Dashboard = () => {
 
       </section>
 
+      <CreateTask addNewTask={addTask}/>
+
       {/* Dashboard statistics */}
 
       <section className="dg-stack">
@@ -214,7 +228,7 @@ const Dashboard = () => {
       {/* Daily commitments */}
 
       <section className="min-w-0">
-        <TaskList allTasks={tasks}  onToggleTask={handleChecked}/>
+        <TaskList allTasks={tasks}  onToggleTask={handleChecked} onDeleteTask={deleteTask}/>
       </section>
 
     </div>
