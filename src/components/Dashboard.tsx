@@ -2,8 +2,9 @@
 import { useState } from 'react';
 import StatCard from './StatCard'
 import TaskList from './TaskList'
-import type { Task } from '../types/task.type';
+import type { FilterStatus, Task } from '../types/task.type';
 import CreateTask from './CreateTask';
+
 
 const Dashboard = () => {
 
@@ -16,6 +17,7 @@ const Dashboard = () => {
 
   const dashboardStats  = [{title:'Total Tasks', value:tasks.length}, {title:'Completed Tasks', value:completedTask}, {title:'Focus Hours', value: "4.5h"}, {title:"Discipline Score", value:"75%"}];
 
+  const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
  
   const handleChecked = (id:number)=>{
     setTasks(prev=>prev.map(newTask=> newTask.id === id? {...newTask,completed:!newTask.completed} : newTask))
@@ -31,11 +33,19 @@ const Dashboard = () => {
     setTasks(prev=>prev.filter(task=>task.id !== id));
   }
 
+  // update task
+  const updateTask = (id:number, newTitle:string)=>{
+    setTasks(prev => prev.map(task =>task.id === id ? {...task,title:newTitle}:task));
+  }
+  const filterTask = (status: FilterStatus) => {
+    setFilterStatus(status);
+  }
+  const filteredTasks = tasks.filter(task => task.completed && filterStatus === 'completed' || !task.completed && filterStatus === 'pending' || filterStatus === 'all');
+
   return (
     <div className="dg-page dg-stack w-full min-w-0">
 
       {/* Dashboard heading */}
-
       <div className="flex items-center justify-between gap-4">
 
         <div>
@@ -82,7 +92,6 @@ const Dashboard = () => {
       </div>
 
       {/* Motivational hero */}
-
       <section
         className="
           dg-card relative isolate overflow-hidden
@@ -193,7 +202,6 @@ const Dashboard = () => {
       <CreateTask addNewTask={addTask}/>
 
       {/* Dashboard statistics */}
-
       <section className="dg-stack">
 
         <div>
@@ -226,9 +234,8 @@ const Dashboard = () => {
       </section>
 
       {/* Daily commitments */}
-
       <section className="min-w-0">
-        <TaskList allTasks={tasks}  onToggleTask={handleChecked} onDeleteTask={deleteTask}/>
+        <TaskList allTasks={filteredTasks}  onToggleTask={handleChecked} onDeleteTask={deleteTask} onUpdateTask={updateTask}  onFilterChange={filterTask}/>
       </section>
 
     </div>
@@ -236,3 +243,7 @@ const Dashboard = () => {
 }
 
 export default Dashboard
+
+
+
+  

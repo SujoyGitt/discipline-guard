@@ -1,19 +1,27 @@
 
 import { useState } from "react";
-import type { Task } from "../types/task.type";
-import { Trash2, Pencil } from "lucide-react";
+import type { FilterStatus, Task } from "../types/task.type";
+import {  Pencil,  Trash2,  Search,  ListFilter,  ChevronDown } from "lucide-react";
 
 interface TaskListProps {
   allTasks: Task[];
   onToggleTask: (id: number) => void;
   onDeleteTask: (id:number) => void;
+  onUpdateTask : (id:number, newTitle:string) => void;
+  onFilterChange: (status: FilterStatus) => void;
 }
 
-const TaskList = ({ allTasks, onToggleTask,onDeleteTask }: TaskListProps) => {
+const TaskList = ({ allTasks, onToggleTask,onDeleteTask,onUpdateTask, onFilterChange }: TaskListProps) => {
   const [editingTaskId, setEditingTaskId] = useState<number|null>(null);
-  const [editTask, setEditTask] = useState<string>('')
-  console.log(editTask)
-  console.log(editingTaskId)
+  const [editTask, setEditTask] = useState<string>('');
+
+  const handleUpdateTask = (id:number)=>{
+    if (editTask.trim() === '') {
+      return;
+    }
+    onUpdateTask(id, editTask);
+    setEditingTaskId(null);
+  }
   return (
     <div className="dg-card min-w-0">
 
@@ -49,7 +57,98 @@ const TaskList = ({ allTasks, onToggleTask,onDeleteTask }: TaskListProps) => {
       </div>
 
       <div className="dg-divider my-5" />
+      {/* Search & Filter Toolbar */}
 
+      <div className="
+        mb-5 flex flex-col gap-3
+        sm:flex-row sm:items-center
+      ">
+
+        {/* Search input */}
+
+        <div className="relative flex-1 min-w-0">
+
+          <Search
+            size={18}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute left-4 top-1/2
+              -translate-y-1/2
+              text-muted
+            "
+          />
+
+          <input
+            type="search"
+            placeholder="Search tasks..."
+            aria-label="Search tasks"
+            className="
+              dg-input
+              pl-11 pr-4
+              text-sm
+              hover:border-primary/30
+              focus:border-primary
+              transition-colors duration-200
+            "
+          />
+
+        </div>
+
+        {/* Status filter */}
+
+        <div className="
+          relative w-full sm:w-44
+          shrink-0
+        ">
+
+          <ListFilter
+            size={18}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute left-4 top-1/2
+              -translate-y-1/2
+              text-muted
+            "
+          />
+
+          <select
+            aria-label="Filter tasks by status"
+            className="
+              dg-input
+              appearance-none
+              cursor-pointer
+              pl-11 pr-10
+              text-sm font-medium
+              hover:border-primary/30
+              focus:border-primary
+              transition-colors duration-200
+            "
+            onChange={(e)=>onFilterChange(e.target.value as FilterStatus)}
+          >
+            <option value="all">All Tasks</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <ChevronDown
+            size={16}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute right-4 top-1/2
+              -translate-y-1/2
+              text-muted
+            "
+          />
+
+        </div>
+
+      </div>
       {/* Task list */}
       <div className="flex flex-col gap-3">
         {allTasks.map(task => (
@@ -102,7 +201,7 @@ const TaskList = ({ allTasks, onToggleTask,onDeleteTask }: TaskListProps) => {
                     focus:ring-2 focus:ring-focus/10
                     transition-colors duration-200
                   "
-                  value={task.title}
+                  value={editTask}
                   onChange={(e)=>setEditTask(e.target.value)}
                 /> 
 
@@ -130,6 +229,7 @@ const TaskList = ({ allTasks, onToggleTask,onDeleteTask }: TaskListProps) => {
                       active:scale-95
                       capitalize
                     "
+                    onClick={()=>handleUpdateTask(task.id)}
                   >
                     save
                   </button>
